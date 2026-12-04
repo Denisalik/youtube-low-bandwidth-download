@@ -39,11 +39,10 @@ rm ./data/sql/database.db
 rm ./data/files/*
 ```
 ## Important for other users.
-I am using nginx as gateway for my own VDS, so I have added ssl peek for vpn, reverse proxy for openrouter + ssl on my specific domain with DNS pointing at that domain. Use target=development in docker-compose.yaml to disable it.
-- The VDS has a single public port, 443, but it needs to serve two different TLS services:
-- Instead of running two listeners, nginx acts as a layer-4 gateway: it peeks at the TLS handshake, reads the SNI (server name) the client requested, and forwards the raw, still-encrypted connection to the right backend.
+I am using nginx as gateway for my own VDS, so I have additional services there like reverse proxy to openRouter + using https with my certificates and use nginx 1443 https port(because I already have 443 occupied).
+Use target=development in docker-compose.yaml to have normal frontend server.
 ## HTML minifier installation
-Frontend uses this long time compiling image. For convenience it pushed into docker hub and frontend dockerfile uses image from docker hub. But if you need to recompile it.
+Frontend uses long time compiling image with tool that is written in rust. For convenience it pushed into docker hub and frontend dockerfile uses image from docker hub. But if you need to recompile it.
 ```sh
 cd frontend
 docker build -f Dockerfile.base -t denisalik/rust-html-minifier-builder:1.88-alpine -t denisalik/rust-html-minifier-builder:latest .
@@ -106,4 +105,4 @@ uv run ruff format .
 ```
 
 ### DOCS HELP
-'https://yt-dlp-yt-dlp.mintlify.app/api/examples'
+`https://yt-dlp-yt-dlp.mintlify.app/api/examples`
