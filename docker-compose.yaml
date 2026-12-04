@@ -15,7 +15,10 @@ services:
       - ./data/files:/data/files:ro
       - ./data/secrets/certbot:/var/www/certbot
       - ./data/secrets/letsencrypt:/etc/letsencrypt
-    network_mode: host
+    ports:
+      - "80:80"
+      - "1443:1443"
+      # - "443:443"
   
   certbot:
     image: certbot/certbot
