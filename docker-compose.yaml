@@ -46,6 +46,7 @@ services:
     restart: unless-stopped
     network_mode: host
     volumes:
+      - ./data/secrets/letsencrypt:/etc/letsencrypt
       - ./data/xray/config.json:/usr/local/etc/xray/config.json
       - ./data/xray/logs:/var/log/xray
 secrets:
