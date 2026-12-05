@@ -1,0 +1,33 @@
+---
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: development
+      secrets:
+        - admin_password
+    restart: unless-stopped
+    depends_on:
+      - backend
+    volumes:
+      - ./data/files:/data/files:ro
+    ports:
+      - "80:80"
+
+  backend:
+    build:
+      context: ./
+      dockerfile: ./Dockerfile
+      target: production
+    restart: unless-stopped
+    volumes:
+      - ./data/files:/data/files
+      - ./data/sql:/data/sql
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+secrets:
+  admin_password:
+    file: ./admin_password.txt

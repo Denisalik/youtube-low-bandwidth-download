@@ -14,7 +14,7 @@ def download(link: str, format: str, max_attempts: int = 10):
     home_directory_path = "~/Downloads/"
     link_id = round(random.uniform(0, 1), 2)
     outtmpl = home_directory_path + f"{link_id}-" + "%(title)s.%(ext)s"
-    ydl_opts = {"quiet": True, "format": format, "outtmpl": outtmpl}
+    ydl_opts: yt_dlp._Params = {"quiet": True, "format": format, "outtmpl": outtmpl}
     # 'cookiefile': cookies_file,
     for attempt in range(max_attempts):
         try:

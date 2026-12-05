@@ -7,13 +7,30 @@ show name:
     @just --show {{name}}
 
 
-start: docker-build docker-up
+start-dev: docker-build-dev docker-up-dev
+start-dev-no-cache: docker-build-dev-no-cache docker-up-dev
 
-docker-build:
+docker-build-dev:
+    docker compose -f docker-compose-dev.yaml build
+
+docker-up-dev:
+    docker compose -f docker-compose-dev.yaml up
+
+docker-build-dev-no-cache:
+    docker compose -f docker-compose-dev.yaml build --no-cache
+
+
+start-prod: docker-build-prod docker-up-prod
+start-prod-no-cache: docker-build-prod-no-cache docker-up-prod
+
+docker-build-prod:
     docker compose build
 
-docker-up:
+docker-up-prod:
     docker compose up
+
+docker-build-prod-no-cache:
+    docker compose build --no-cache
 
 test:
     uv run pytest -s

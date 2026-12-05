@@ -6,7 +6,13 @@ If you downloaded audio, you can extract text using eleven labs and download tex
 ## Preparation
 On the host create folders for volumes and add permissions for volume
 ```sh
-mkdir data && cd data && mkdir files && mkdir sql && mkdir secrets && cd secrets && mkdir certbot && mkdir letsencrypt && cd ../..
+mkdir data && cd data
+mkdir files
+mkdir sql
+mkdir secrets && cd secrets && mkdir certbot && mkdir letsencrypt && cd ..
+mkdir xray && cd xray && mkdir logs && touch config.json && cd ..
+#put config.json configuration
+cd ..
 sudo chown -R 1000:1000 ./data/files
 sudo chmod -R 755 ./data/files
 ```
@@ -22,15 +28,17 @@ vi .env
 #or
 nano .env
 ```
-## Installation
+## Quick Start
 Build containers and run them(you need to have docker buildx)
 ```sh
-docker compose build
-docker compose up
+just start-dev
 ```
 Or if you want to change secrets(admin_password.txt)
 ```sh
-docker compose build --no-cache
+#locally
+just docker-build-dev-no-cache
+#with https on VDS
+just docker-build-prod-no-cache
 ```
 ## SQL+files Deletion
 If you need to have delete all sql+files
@@ -39,8 +47,9 @@ rm ./data/sql/database.db
 rm ./data/files/*
 ```
 ## Important for other users.
-I am using nginx as gateway for my own VDS, so I have additional services there like reverse proxy to openRouter + using https with my certificates and use nginx 1443 https port(because I already have 443 occupied).
-Use target=development in docker-compose.yaml to have normal frontend server.
+For local development use `docker-compose-dev.yaml`
+
+I am using nginx as gateway for my own VDS, so I have additional services there, like reverse proxy to openRouter + using https with my certificates and use nginx 1443 https port(because I already have 443 occupied) + xray-core.
 ## HTML minifier installation
 Frontend uses long time compiling image with tool that is written in rust. For convenience it pushed into docker hub and frontend dockerfile uses image from docker hub. But if you need to recompile it.
 ```sh
