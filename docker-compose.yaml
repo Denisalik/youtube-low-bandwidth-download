@@ -42,7 +42,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
   xray:
-    image: ghcr.io/xtls/xray-core:26.11.9
+    image: ghcr.io/denisalik/xray-core-docker:26.11.9-v2ray
     restart: unless-stopped
     network_mode: host
     volumes:
