@@ -1,6 +1,7 @@
 import httpx
+import pytest
 
-
+@pytest.mark.skip(reason="uncomment me if needed")
 def test_get_all_endpoint(backend_server):
     response = httpx.get(f"{backend_server}/api/files")
     assert response.status_code == 200

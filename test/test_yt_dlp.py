@@ -15,7 +15,6 @@ def download(link: str, format: str, max_attempts: int = 10):
     link_id = round(random.uniform(0, 1), 2)
     outtmpl = home_directory_path + f"{link_id}-" + "%(title)s.%(ext)s"
     ydl_opts: yt_dlp._Params = {"quiet": True, "format": format, "outtmpl": outtmpl}
-    # 'cookiefile': cookies_file,
     for attempt in range(max_attempts):
         try:
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
@@ -34,7 +33,7 @@ def download(link: str, format: str, max_attempts: int = 10):
     return
 
 
-@pytest.mark.skip(reason="uncomment me if needed")
+# @pytest.mark.skip(reason="uncomment me if needed")
 def test_yt_dlp():
     download_links = []
     extract_links = []
