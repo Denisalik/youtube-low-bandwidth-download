@@ -6,6 +6,7 @@ services:
       dockerfile: Dockerfile
       target: production
       # target: development
+      # target: acme
       secrets:
         - admin_password
     restart: unless-stopped
@@ -33,7 +34,6 @@ services:
       context: ./
       dockerfile: ./Dockerfile
       target: production
-      # target: acme
     restart: unless-stopped
     volumes:
       - ./data/files:/data/files
