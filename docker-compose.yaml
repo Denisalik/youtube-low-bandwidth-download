@@ -33,6 +33,7 @@ services:
       context: ./
       dockerfile: ./Dockerfile
       target: production
+      # target: acme
     restart: unless-stopped
     volumes:
       - ./data/files:/data/files

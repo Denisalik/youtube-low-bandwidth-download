@@ -31,3 +31,9 @@ FROM nginx:1.31.5-alpine AS development
 
 COPY --from=builder /build/minify/index.html /usr/share/nginx/html/index.html
 COPY nginx-without-security.conf /etc/nginx/nginx.conf
+
+#for generating https certificates using certbot
+FROM nginx:1.31.5-alpine AS acme
+
+COPY --from=builder /build/minify/index.html /usr/share/nginx/html/index.html
+COPY nginx-acme.conf /etc/nginx/nginx.conf
