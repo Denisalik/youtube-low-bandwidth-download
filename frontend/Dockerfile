@@ -1,4 +1,4 @@
-FROM alpine:3.22 as builder
+FROM alpine:3.22 AS builder
 #minify html+js+css in my frontend page
 
 WORKDIR /build
@@ -21,13 +21,13 @@ COPY index.html /build/index.html
 RUN mkdir -p /build/minify
 RUN ./html-minifier-tool /build/index.html /build/minify/index.html
 
-FROM nginx:1.31.5-alpine as production
+FROM nginx:1.31.5-alpine AS production
 
 COPY --from=builder /build/minify/index.html /usr/share/nginx/html/index.html
 COPY --from=builder /build/secrets/.htpasswd /etc/nginx/secrets/.htpasswd
 COPY nginx.conf /etc/nginx/nginx.conf
 
-FROM nginx:1.31.5-alpine as development
+FROM nginx:1.31.5-alpine AS development
 
 COPY --from=builder /build/minify/index.html /usr/share/nginx/html/index.html
 COPY nginx-without-security.conf /etc/nginx/nginx.conf
