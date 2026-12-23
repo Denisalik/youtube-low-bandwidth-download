@@ -69,6 +69,8 @@ docker compose run --rm certbot certonly --webroot -w /var/www/certbot -d yout-l
 ```
 Add cron certificate renewal:
 ```sh
+#if no cron
+sudo apt update && sudo apt install -y cron
 crontab -e
 #pass this(sunday at 3:00)
 0 3 * * 0 cd ~/youtube-low-bandwidth-download && docker compose run --rm certbot renew --webroot -w /var/www/certbot --quiet && docker compose exec frontend nginx -s reload
@@ -120,3 +122,9 @@ uv run ruff format .
 
 ### DOCS HELP
 `https://yt-dlp-yt-dlp.mintlify.app/api/examples`
+
+# TODO
+- add nginx-dev, nginx-acme and nginx-prod branches and divide code to respective branches
+- add angie-dev and angie-prod branches and change from nginx to angie `https://github.com/Akiyamov/xray-vps-setup/blob/main/install_xray.md`
+- add caddy-dev and caddy-prod branches and change from nginx to caddy `https://gist.github.com/Akiyamov/bf39613c8e38451e9eaa9fad22f4f40a`
+- main should be merge 1 of nginx-prod/angie-prod/caddy-prod
