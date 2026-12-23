@@ -67,7 +67,7 @@ docker compose run --rm certbot certonly --webroot -w /var/www/certbot -d yout-l
 Add cron certificate renewal:
 ```sh
 crontab -e
-#pass this(everyday at 3:00)
+#pass this(sunday at 3:00)
 0 3 * * 0 cd ~/youtube-low-bandwidth-download && docker compose run --rm certbot renew --webroot -w /var/www/certbot --quiet && docker compose exec frontend nginx -s reload
 #check if working
 crontab -l                              # list your current entries
@@ -87,6 +87,7 @@ Check deployed version on [deployed site](https://yout-low-bandwidth-download-ap
 * Backend track state of the download
 * Storing information about database of files backend uses sqlite3
 * Cron every week at sunday to delete files at 4:00 and 3:00 to delete rows that were deleted as files previously at 4:00 everyday.
+* Auto renewal of https certificates using cron.
 ## Test
 Uses test Containers with volumes:
 - ./data/files
