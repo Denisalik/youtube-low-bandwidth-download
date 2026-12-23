@@ -69,8 +69,9 @@ Add cron certificate renewal:
 crontab -e
 #pass this(sunday at 3:00)
 0 3 * * 0 cd ~/youtube-low-bandwidth-download && docker compose run --rm certbot renew --webroot -w /var/www/certbot --quiet && docker compose exec frontend nginx -s reload
-#check if working
-crontab -l                              # list your current entries
+# check if working
+crontab -l
+# list your current entries
 sudo grep CRON /var/log/syslog
 ```
 
