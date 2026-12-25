@@ -3,6 +3,7 @@ import time
 
 import yt_dlp
 from yt_dlp.utils import DownloadError, ExtractorError
+from yt_dlp.networking.impersonate import ImpersonateTarget
 
 from src.entity.file import File, FileState
 
@@ -18,6 +19,12 @@ def download(file: File):
     home_directory_path = "/data/files/"
     outtmpl = f"{home_directory_path}{file.id}-" + "%(title)s.%(ext)s"
     ydl_opts: yt_dlp._Params = {
+        "impersonate": ImpersonateTarget(
+            client="chrome",
+            version="154",
+            os="linux",
+            os_version="ubuntu-24.04",
+        ),
         "quiet": True,
         "no_warnings": True,
         "format": format,

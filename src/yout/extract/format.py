@@ -1,10 +1,21 @@
 import yt_dlp
+from yt_dlp.networking.impersonate import ImpersonateTarget
 
 from .model import Format, FormatList
 
 
 def list_formats(url: str, audio_only: bool = False, no_size_ignore: bool = True) -> FormatList:
-    ydl_opts = {"quiet": True, "skip_download": True, "no_warnings": True}
+    ydl_opts: yt_dlp._Params = {
+        "impersonate": ImpersonateTarget(
+            client="chrome",
+            version="154",
+            os="linux",
+            os_version="ubuntu-24.04",
+        ),
+        "quiet": True,
+        "skip_download": True,  # type: ignore[typeddict-item]
+        "no_warnings": True
+        }
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(url, download=False)
 

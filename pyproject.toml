@@ -10,7 +10,7 @@ dependencies = [
     "fastapi[standard-no-fastapi-cloud-cli]>=0.141.1",
     "requests>=2.34.2",
     "sqlmodel>=0.0.42",
-    "yt-dlp>=2026.8.19",
+    "yt-dlp[curl-cffi,default]>=2026.12.12",
 ]
 
 [dependency-groups]
