@@ -6,12 +6,7 @@ from .model import Format, FormatList
 
 def list_formats(url: str, audio_only: bool = False, no_size_ignore: bool = True) -> FormatList:
     ydl_opts: yt_dlp._Params = {
-        "impersonate": ImpersonateTarget(
-            client="chrome",
-            version="154",
-            os="linux",
-            os_version="ubuntu-24.04",
-        ),
+        "impersonate": ImpersonateTarget.from_str("chrome-152:windows-10"),
         "quiet": True,
         "skip_download": True,  # type: ignore[typeddict-item]
         "no_warnings": True
@@ -20,7 +15,7 @@ def list_formats(url: str, audio_only: bool = False, no_size_ignore: bool = True
         info = ydl.extract_info(url, download=False)
 
         formats = []
-        for fmt in info["formats"]:
+        for fmt in info.get("formats") or []:
             vcodec = fmt.get("vcodec", "N/A")
             format_id = fmt.get("format_id", "N/A")
             ext = fmt.get("ext", "N/A")
@@ -37,4 +32,4 @@ def list_formats(url: str, audio_only: bool = False, no_size_ignore: bool = True
             formats.append(
                 Format(id=format_id, extension=ext, resolution=resolution, video_size=size_str)
             )
-        return FormatList(size=len(formats), formats=formats, url=url, title=info["title"])
+        return FormatList(size=len(formats), formats=formats, url=url, title=info.get("title") or "unknown")

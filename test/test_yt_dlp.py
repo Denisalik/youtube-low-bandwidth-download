@@ -16,12 +16,7 @@ def download(link: str, format: str, max_attempts: int = 10):
     link_id = round(random.uniform(0, 1), 2)
     outtmpl = home_directory_path + f"{link_id}-" + "%(title)s.%(ext)s"
     ydl_opts: yt_dlp._Params = {
-        "impersonate": ImpersonateTarget(
-            client="chrome",
-            version="154",
-            os="linux",
-            os_version="ubuntu-24.04",
-        ),
+        "impersonate": ImpersonateTarget.from_str("chrome-152:windows-10"),
         "quiet": True,
         "format": format,
         "outtmpl": outtmpl,

@@ -19,12 +19,7 @@ def download(file: File):
     home_directory_path = "/data/files/"
     outtmpl = f"{home_directory_path}{file.id}-" + "%(title)s.%(ext)s"
     ydl_opts: yt_dlp._Params = {
-        "impersonate": ImpersonateTarget(
-            client="chrome",
-            version="154",
-            os="linux",
-            os_version="ubuntu-24.04",
-        ),
+        "impersonate": ImpersonateTarget.from_str("chrome-152:windows-10"),
         "quiet": True,
         "no_warnings": True,
         "format": format,

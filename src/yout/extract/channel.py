@@ -9,12 +9,7 @@ def list_channel_videos(url: str) -> ChannelList:
     if not url.endswith("/videos"):
         url = url + "/videos"
     ydl_opts: yt_dlp._Params = {
-        "impersonate": ImpersonateTarget(
-            client="chrome",
-            version="154",
-            os="linux",
-            os_version="ubuntu-24.04",
-        ),
+        "impersonate": ImpersonateTarget.from_str("chrome-152:windows-10"),
         "quiet": True,
         "no_warnings": True,
         "skip_download": True,  # type: ignore[typeddict-item]
