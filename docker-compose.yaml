@@ -43,6 +43,9 @@ services:
       - "8000:8000"
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    cpus: '0.8'
+    mem_limit: 1G
+    
   xray:
     image: ghcr.io/denisalik/xray-core-docker:26.11.10-fix
     restart: unless-stopped

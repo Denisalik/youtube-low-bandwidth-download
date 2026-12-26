@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 import os
 from contextlib import asynccontextmanager
 
@@ -6,7 +7,7 @@ from apscheduler.triggers.cron import CronTrigger
 from dotenv import load_dotenv
 from fastapi import FastAPI
 
-from src.db import create_db_and_tables, db_cleanup_task, file_cleanup_task
+from src.db import create_db_and_tables, db_cleanup_task, file_cleanup_task, download_n_files
 from src.router import ai_router, cleanup_router, disk_router, file_router
 
 load_dotenv()
@@ -21,7 +22,7 @@ async def lifespan(app: FastAPI):
     # on startup
     create_db_and_tables()
 
-    scheduler = AsyncIOScheduler()
+    scheduler = AsyncIOScheduler(executors={"default": ThreadPoolExecutor(3)})
     # time is used is UTC, to get MSC time you need to add +3
     scheduler.add_job(
         file_cleanup_task,
@@ -32,6 +33,12 @@ async def lifespan(app: FastAPI):
         db_cleanup_task,
         CronTrigger(hour=db_cleanup_hour, minute=cleanup_minute),
         id="db_cleanup",
+    )
+    scheduler.add_job(
+        download_n_files,
+        CronTrigger(hour=file_cleanup_hour+1, minute=cleanup_minute),
+        id="download_3_last_videos",
+        args=[3, 60*60],
     )
     scheduler.start()
     yield
