@@ -15,6 +15,8 @@ file_cleanup_hour: int = int(os.getenv("FILE_CLEANUP_HOUR", "1"))
 db_cleanup_hour: int = int(os.getenv("DB_CLEANUP_HOUR", "0"))
 cleanup_minute: int = int(os.getenv("CLEANUP_MINUTE", "0"))
 file_day_of_week: str = os.getenv("FILE_DAY_OF_WEEK", "sun")
+night_scheduler_str: str = os.getenv("ENABLE_SCHEDULER", "false")
+night_scheduler: bool = night_scheduler_str.strip().lower() in {"true", "1", "yes", "on"}
 
 
 @asynccontextmanager
@@ -34,12 +36,13 @@ async def lifespan(app: FastAPI):
         CronTrigger(hour=db_cleanup_hour, minute=cleanup_minute),
         id="db_cleanup",
     )
-    scheduler.add_job(
-        download_n_files,
-        CronTrigger(hour=file_cleanup_hour+1, minute=cleanup_minute),
-        id="download_3_last_videos",
-        args=[3, 60*60],
-    )
+    if night_scheduler:
+        scheduler.add_job(
+            download_n_files,
+            CronTrigger(hour=file_cleanup_hour+1, minute=cleanup_minute),
+            id="download_3_last_videos",
+            args=[3, 60*60],
+        )
     scheduler.start()
     yield
     # on exit
