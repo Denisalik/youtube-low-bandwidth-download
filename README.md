@@ -124,6 +124,7 @@ uv run ruff format .
 `https://yt-dlp-yt-dlp.mintlify.app/api/examples`
 
 # TODO
+- make curl cffi togglable for function and add dropdown for frontend to send this info
 - add nginx-dev, nginx-acme and nginx-prod branches and divide code to respective branches
 - add angie-dev and angie-prod branches and change from nginx to angie `https://github.com/Akiyamov/xray-vps-setup/blob/main/install_xray.md`
 - add caddy-dev and caddy-prod branches and change from nginx to caddy `https://gist.github.com/Akiyamov/bf39613c8e38451e9eaa9fad22f4f40a`
